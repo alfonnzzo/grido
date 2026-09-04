@@ -1,17 +1,57 @@
-# React + Vite
+# Grido — sitio web (concepto)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Rediseño completo del sitio de una heladería: cinco páginas, navegación sin recargas,
+promoción con cuenta regresiva en vivo y animaciones de aparición al hacer scroll.
+Construido con React + Vite, sin frameworks de CSS ni librerías de UI: todos los
+estilos, las animaciones y hasta la ilustración del helado son propios.
 
-Currently, two official plugins are available:
+> **Ejercicio académico.** Proyecto personal de práctica, sin relación ni respaldo
+> de Grido S.A. Se usa el nombre y la identidad de la marca solo como referencia de
+> diseño. Precios, promociones y sucursales son datos de ejemplo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Qué incluye
 
-## React Compiler
+| Página          | Ruta            | Contenido                                                  |
+| --------------- | --------------- | ---------------------------------------------------------- |
+| Inicio          | `/`             | Hero, promo con contador, features y productos destacados  |
+| Productos       | `/productos`    | Catálogo con filtros por categoría                          |
+| Promociones     | `/promociones`  | Ofertas vigentes                                            |
+| Sucursales      | `/sucursales`   | Listado de locales                                          |
+| Contacto        | `/contacto`     | Formulario de contacto                                      |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Detalles técnicos
 
-## Expanding the ESLint configuration
+- **SPA con React Router 7** — navegación instantánea entre páginas, con scroll al
+  tope en cada cambio de ruta.
+- **`useCountdown`** — hook propio: cuenta regresiva al segundo, con limpieza del
+  intervalo al desmontar para no dejar timers colgados.
+- **`proximoMartes`** — la promo 2x1 es semanal, así que la fecha límite se calcula
+  sola en cada carga. El contador nunca queda vencido. Cubierto con tests.
+- **`Reveal`** — animación de entrada con `IntersectionObserver`, que se desconecta
+  después de disparar. Si el navegador no lo soporta, el contenido igual se muestra.
+- **Accesibilidad** — `aria-label` en secciones y contador, textos alternativos en
+  los íconos, y un `<main>` identificable para saltar la navegación.
+- **SEO** — microdatos de [schema.org](https://schema.org) (`Product`, `Offer`) para
+  que los buscadores entiendan productos y precios.
+- **CSS propio** — sin Tailwind ni Bootstrap: grid, gradientes y transiciones a mano.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# grido
+## Correrlo local
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+```
+
+```bash
+npm test         # tests de la fecha de la promo
+npm run build    # build de producción en dist/
+npm run lint
+```
+
+## Stack
+
+React 19 · Vite 8 · React Router 7 · JavaScript · CSS
+
+---
+
+Hecho por [Alfonso Zagaña](https://github.com/alfonnzzo) — Formosa, Argentina.

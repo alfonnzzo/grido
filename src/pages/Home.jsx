@@ -1,6 +1,8 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '../Reveal';
 import { useCountdown } from '../useCountdown';
+import { proximoMartes } from '../proximoMartes';
 
 // Subcomponente para la gestión del temporizador promocional
 function PromoTimer({ targetDate }) {
@@ -23,6 +25,10 @@ function PromoTimer({ targetDate }) {
 }
 
 export function Home() {
+  // ponytail: se calcula al montar. Si la pestana queda abierta cruzando el
+  // martes, el contador se renueva al recargar. Alcanza para una landing.
+  const promoHasta = useMemo(() => proximoMartes(), []);
+
   return (
     <>
       <section className="hero" aria-label="Sección principal">
@@ -123,7 +129,7 @@ export function Home() {
               <p className="promo-desc" itemProp="description">
                 Llevá 2 helados familiares y pagá solo 1. Válido en todas las sucursales.
               </p>
-              <PromoTimer targetDate="2026-08-31T23:59:59" />
+              <PromoTimer targetDate={promoHasta} />
             </div>
             <Link to="/promociones" className="btn btn-white">Ver todas las promos →</Link>
           </article>
